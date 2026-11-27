@@ -47,3 +47,19 @@ declared on `OWLModelSlot` (`@DeclareFetchRequests`). So the FML name `SelectUni
 (declaration). Not run: which of the two the parser picks for `SelectOWLIndividual`.
 
 **Direction.** `@FML("SelectUniqueOWLIndividual")`, with a script that selects a unique individual.
+
+### OWL-D-4 — OWLConcept.setPropertyValue ignores a literal that is not a String, and strips the datatype of a String  ·  `TODO`
+
+**GitHub:** [openflexo-team/openflexo-owl#6](https://github.com/openflexo-team/openflexo-owl/issues/6)
+
+**Symptom.** On `MainThruster001_mass_value` of the MoM Challenge `catalogue.owl` (a `vim4:hasDoubleNumber` literal of type `xsd:double`, value 85.0), `setPropertyValue(hasDoubleNumber, Double.valueOf(95.0))` changes nothing: the value stays 85.0 and no error is raised. `setPropertyValue(hasDoubleNumber, "96.0")` writes the value, but as a `String`: the `xsd:double` datatype is lost.
+
+**What is verified.** By execution, 2026-11-26, a JUnit probe on the workspace of `openflexo-integration-tests/mom-challenge`: before `85.0 (Double)`, after the Double `85.0`, after the String `96.0 (String)`.
+
+**To reproduce.** Load an ontology holding a typed data property statement, then `individual.setPropertyValue(dataProperty, Double.valueOf(95.0))` and read `individual.getPropertyValue(dataProperty)`.
+
+**Cause (read in the code).** In `OWLConcept.setPropertyValue`, an existing literal statement is only updated when `newValue instanceof String` (through `setStringValue`); any other value falls through every branch silently.
+
+**Workaround.** `getDataPropertyStatement(p).setDoubleValue(...)`, or the other typed setters of `PropertyStatement` (used by `PartsCatalogue` of mom-challenge).
+
+**What to do.** Write a non-String value as a typed literal (as `DataPropertyStatement.setValue` does) and keep the datatype when the value is a `String`, or raise a typed error rather than ignore the value.
