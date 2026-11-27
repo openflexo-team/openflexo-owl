@@ -32,3 +32,18 @@ investigated: whether the code or the test is at fault is unknown.
 
 **Consequence for the 2.99 release.** The release job `openflexo-owl-release` runs the `test` task, so the UI tests of this module were not
 executed for the release (tracked as `JENKINS-D-6` in the Jenkins backlog).
+
+## FML
+
+### OWL-D-3 — `SelectUniqueOWLIndividual` is declared under the FML name of `SelectOWLIndividual`  ·  `TODO`
+
+**GitHub:** [openflexo-team/openflexo-owl#7](https://github.com/openflexo-team/openflexo-owl/issues/7)
+
+**Symptom.** `SelectUniqueOWLIndividual` carries `@FML("SelectOWLIndividual")`, the name of `SelectOWLIndividual`, and both are
+declared on `OWLModelSlot` (`@DeclareFetchRequests`). So the FML name `SelectUniqueOWLIndividual` does not exist, and
+`SelectOWLIndividual` names two fetch requests.
+
+**What is verified (2026-11-26, read).** `SelectUniqueOWLIndividual.java` and `SelectOWLIndividual.java` (`@FML`), `OWLModelSlot.java`
+(declaration). Not run: which of the two the parser picks for `SelectOWLIndividual`.
+
+**Direction.** `@FML("SelectUniqueOWLIndividual")`, with a script that selects a unique individual.
