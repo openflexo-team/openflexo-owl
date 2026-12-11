@@ -90,6 +90,8 @@ import org.openflexo.technologyadapter.owl.model.OWLProperty;
 import org.openflexo.technologyadapter.owl.model.OWLStatement;
 import org.openflexo.technologyadapter.owl.model.ObjectPropertyStatement;
 import org.openflexo.technologyadapter.owl.model.SubClassStatement;
+import org.openflexo.rm.ResourceLocator;
+import org.openflexo.technologyadapter.owl.rm.OWLOntologyResource;
 import org.openflexo.view.EmptyPanel;
 import org.openflexo.view.ModuleView;
 import org.openflexo.view.controller.ControllerActionInitializer;
@@ -147,6 +149,19 @@ public class OWLAdapterController extends FlexoOntologyTechnologyAdapterControll
 		new CreateDataPropertyInitializer(actionInitializer);
 		new DeleteOntologyObjectsInitializer(actionInitializer);
 		new AddAnnotationStatementInitializer(actionInitializer);
+	}
+
+	/**
+	 * The classes, properties and individuals of an ontology can be chosen (to import one in FML, for instance)
+	 */
+	@Override
+	protected void initializeElementSelectors() {
+		registerElementSelector(OWLOntologyResource.class, "owl_class_element", OWLClass.class,
+				ResourceLocator.locateResource("Fib/ElementSelector/OWLClassElementSelector.fib"));
+		registerElementSelector(OWLOntologyResource.class, "owl_property_element", OWLProperty.class,
+				ResourceLocator.locateResource("Fib/ElementSelector/OWLPropertyElementSelector.fib"));
+		registerElementSelector(OWLOntologyResource.class, "owl_individual_element", OWLIndividual.class,
+				ResourceLocator.locateResource("Fib/ElementSelector/OWLIndividualElementSelector.fib"));
 	}
 
 	/**

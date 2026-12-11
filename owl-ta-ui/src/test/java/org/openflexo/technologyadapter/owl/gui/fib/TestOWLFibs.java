@@ -78,6 +78,21 @@ public class TestOWLFibs extends GenericFIBTestCase {
 		validateFIB("Fib/Dialog/DeleteOntologyObjectsDialog.fib");
 	}
 
+	@Test
+	public void testOWLClassElementSelector() {
+		validateFIB("Fib/ElementSelector/OWLClassElementSelector.fib");
+	}
+
+	@Test
+	public void testOWLPropertyElementSelector() {
+		validateFIB("Fib/ElementSelector/OWLPropertyElementSelector.fib");
+	}
+
+	@Test
+	public void testOWLIndividualElementSelector() {
+		validateFIB("Fib/ElementSelector/OWLIndividualElementSelector.fib");
+	}
+
 	/*
 	@Test
 	public void testFIBOntologyLibraryBrowser() {
