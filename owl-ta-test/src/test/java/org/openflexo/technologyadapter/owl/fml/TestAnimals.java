@@ -158,7 +158,6 @@ public class TestAnimals extends OpenflexoProjectAtRunTimeTestCase {
 		CreateBasicVirtualModelInstance action = CreateBasicVirtualModelInstance.actionType
 				.makeNewAction(project.getVirtualModelInstanceRepository().getRootFolder(), null, editor);
 		action.setNewVirtualModelInstanceName("AnimalsInstance");
-		action.setNewVirtualModelInstanceTitle("Test animals");
 		action.setVirtualModel(rootVM);
 
 		CreationScheme creationScheme = rootVM.getCreationSchemes().get(0);
